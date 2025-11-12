@@ -2,14 +2,31 @@
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+        EmployeeBook book = new EmployeeBook();
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
+        // Наполняем 11 сотрудниками, выводим результат
+        for (int i = 1; i <= 11; i++) {
+            Employee e = new Employee("Employee " + i, i % 5 + 1, 50 + (i * 10));
+            boolean added = book.addEmployee(e);
+            System.out.println("Adding Employee " + i + ": " + added);
         }
+// Проверьте корректность работы всех методов.
+        System.out.println("\nСписок всех сотрудников:");
+        book.printAllEmployees();
+
+        System.out.println("\nСредняя зарплата: " + book.averageSalary());
+
+        System.out.println("\nНалоги (PROPORTIONAL):");
+        book.printTaxes("PROPORTIONAL");
+
+        System.out.println("\nНалоги (PROGRESSIVE):");
+        book.printTaxes("PROGRESSIVE");
+
+              Employee testEmployee = new Employee("Test", 1, 100);
+        System.out.println("\nПроверка наличия сотрудника с зарплатой 100: " + book.contains(testEmployee));
+
+        System.out.println("\nПоиск сотрудника по id = 5:");
+        Employee empById = book.getEmployeeById(5);
+        System.out.println(empById != null ? empById : "Сотрудник не найден");
     }
 }
