@@ -70,27 +70,29 @@ public class EmployeeBook {
             }
         }
     }
+
     //Вывести первые employeeNumber сотрудников с зарплатой меньше wage (while + break)
     public void printFirstNEmployeesBelowSalary(double wage, int employeeNumber) {
         int count = 0;
         int i = 0;
-        while (i < employees.length) {
+        while (count < employeeNumber && i < employees.length) {
             Employee emp = employees[i];
             if (emp == null) break;
             if (emp.getSalary() < wage) {
-                System.out.printf("Employee #%d: ", i + 1);
-                System.out.println(emp.toString());
+                emp.printShortInfo();
                 count++;
                 if (count == employeeNumber) break;
             }
             i++;
         }
     }
-// Проверка, есть ли сотрудник в массиве (по equals и по зарплате)
+
+    // Проверка, есть ли сотрудник в массиве (по equals и по зарплате)
     public boolean contains(Employee employee) {
         for (Employee emp : employees) {
-            if (emp == null) break;
-            if (emp.equals(employee)) return true;
+            if (emp.equals(employee)) {
+                return true;
+            }
         }
         return false;
     }
@@ -99,16 +101,21 @@ public class EmployeeBook {
         for (int i = 0; i < employees.length; i++) {
             if (employees[i] == null) {
                 employees[i] = employee;
-                return true;
+                {
+                    return true;
+                }
             }
         }
         return false;
     }
-       // Получить сотрудника по id
+
+    // Получить сотрудника по id
     public Employee getEmployeeById(int id) {
         for (Employee emp : employees) {
             if (emp == null) break;
-            if (emp.getId() == id) return emp;
+            if (emp.getId() == id) {
+                return emp;
+            }
         }
         return null;
     }

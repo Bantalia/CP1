@@ -39,12 +39,21 @@ public class Employee {
     // 6. Реализуем вывод информации
 
     @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+
+        Employee employee = (Employee) o;
+        return Double.compare(employee.salary, salary) == 0;
+    }
+
+    @Override
     public String toString() {
         return id + " " + " Ф.И.О.- " + " " + this.fullName + " " + " Отдел № " + " " + this.department + " " + " Зарплата " + " " + this.salary;
     }
 
     public void printShortInfo() {
-        System.out.println("Ф.И.О. " + fullName + " Зарплата " + salary );
+        System.out.println("Ф.И.О. " + fullName + " Зарплата " + salary);
 
     }
 }
